@@ -1,5 +1,5 @@
 import 'package:adaptive_theme/adaptive_theme.dart';
-import 'package:nfc_reader/src/presentation/Cubits/Theme_bloc/theme_bloc.dart';
+import 'package:nfc_reader/src/presentation/Cubits/theme_bloc/theme_bloc.dart';
 import 'package:nfc_reader/src/presentation/Cubits/navigation_cubit/navi_cubit.dart';
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';

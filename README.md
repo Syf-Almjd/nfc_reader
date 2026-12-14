@@ -57,7 +57,7 @@ flowchart TD
 
 | Area | Technology |
 | --- | --- |
-| Framework | Flutter (Dart SDK `>=3.3.0 <4.0.0`) |
+| Framework | Flutter 3.35.1 or later (required by the Syncfusion packages), iOS 15.0 or later |
 | NFC | `nfc_manager` |
 | State management | `flutter_bloc` (Cubits), `adaptive_theme` |
 | Networking | `dio`, `pretty_dio_logger` |
@@ -92,12 +92,17 @@ Prerequisites: the [Flutter SDK](https://docs.flutter.dev/get-started/install) a
 git clone https://github.com/Syf-Almjd/nfc_reader.git
 cd nfc_reader
 flutter pub get
+flutter analyze
+flutter test
 flutter run
 ```
 
+Checked on Flutter 3.38.5 with Xcode 27.2: `pub get` resolves, `analyze` reports no errors (warnings and lint notices remain), the tests pass, and debug builds for the iOS simulator and the web succeed. NFC reading itself was not tested, since it needs a physical device (and does not work on the web).
+
 Notes on setup:
 
-- `pubspec.lock` was generated in March 2024. On Flutter 3.38.5, `flutter pub get` fails with a version conflict between `intl ^0.18.1` and `device_preview`/`flutter_localizations` (verified). Use a Flutter release from that period, or relax the constraints (the tool suggests `flutter pub upgrade --major-versions`; not tried here).
+- The Android build has not been verified. Its Gradle (7.6.3), Android Gradle plugin (7.3.0) and Kotlin (1.7.10) versions date from early 2024 and will likely need upgrading for a recent Flutter.
+- The images and icons that `lib/src` refers to under `assets/` are not in this repository. Add them and declare them in `pubspec.yaml` before wiring up that code.
 - The API base URL in `lib/src/config/utils/managers/app_constants.dart` is a development value. Point it at your own backend before enabling the `lib/src` flow.
 - iOS needs a real description in `NFCReaderUsageDescription` and the NFC capability enabled for your signing team.
 
@@ -108,7 +113,7 @@ Early prototype (v1.0.0+1). Honest to-do list based on the code:
 - [ ] Wire `lib/src/app.dart` into `main.dart` and connect check-in to the backend
 - [ ] Implement the QR and NFC check-in tiles (marked `TODO`)
 - [ ] Remove or replace constants and models carried over from the earlier project
-- [ ] Replace the default counter test in `test/widget_test.dart` (it does not match the app)
+- [ ] Verify and update the Android build
 
 ## Author
 

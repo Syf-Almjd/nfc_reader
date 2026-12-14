@@ -129,7 +129,7 @@ ThemeData getDarkApplicationTheme() {
       // will be used incase of disabled button for example
       hintColor: AppColors.grey,
       // card view theme
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
           color: AppColors.white,
           shadowColor: AppColors.grey,
           elevation: AppSize.s4),
